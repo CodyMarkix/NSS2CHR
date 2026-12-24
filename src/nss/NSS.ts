@@ -28,7 +28,7 @@ export class NSS {
 
 	private static readNSSFileSync(fd: string): Array<string> {
 		try {
-			const dataRaw: string = fs.readFileSync('./Pier3_remaster.nss', 'utf8');
+			const dataRaw: string = fs.readFileSync(fd, 'utf8');
 			const dataUnfiltered: Array<string> = dataRaw.split(dataRaw.includes("\r\n") ? "\r\n" : "\n");
 			const data: Array<string> = []
 

@@ -1,4 +1,7 @@
+**/*.nss
+
+node_modules/
+package-lock.json
+
 dist/**/*
 build/**/*
-package-lock.json
-**/*.nss

@@ -1,0 +1,17 @@
+{
+  "name": "nss2chr",
+  "version": "0.0.1",
+  "description": "A CLI utility for exporting pattern tables from NEXXT session files",
+  "homepage": "https://github.com/CodyMarkix/NSS2CHR",
+  "license": "MIT",
+  "author": "CodyMarkix",
+  "type": "module",
+  "main": "dist/index.js",
+  "repository": {
+	"type": "git",
+	"url": "https://github.com/CodyMarkix/NSS2CHR"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}

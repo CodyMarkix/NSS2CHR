@@ -2,7 +2,7 @@ import fs from 'node:fs';
 
 namespace NSS {
 	export interface NSSCHRData {
-		tileData: Array<string>
+		tileData: Uint8Array
 		paletteData: Array<string>
 	}
 	
@@ -41,7 +41,6 @@ namespace NSS {
 
 			for (let i = 0; i < data.length; i++) {
 				if (data[i] == '[') {
-					tiledata = tiledata.concat('\n');
 					varToConcat = 1;
 					continue;
 				}
@@ -69,8 +68,10 @@ namespace NSS {
 
 			}
 
+			console.log(tiledata);
+
 			return {
-				tileData: tiledata.split('\n').slice(0, -1),
+				tileData: Uint8Array.fromHex(tiledata),
 				paletteData: palettedata.split('\n').slice(0, -1)
 			} as NSS.NSSCHRData;
 		}
@@ -93,6 +94,11 @@ namespace NSS {
 				console.log(err);
 				return [];
 			}
+		}
+
+		public static writeCHRToFile(path: string, data: Uint8Array) {
+			let fileBuf = Buffer.from(data);
+			fs.writeFileSync(path, fileBuf);
 		}
 	}
 

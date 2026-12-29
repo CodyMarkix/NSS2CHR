@@ -1,48 +1,101 @@
 import fs from 'node:fs';
 
-export interface NSSFilenameMetadata {
-	CHR: string,
-	Name: string | undefined,
-	Pal: string,
-	MetaSpriteBank: string | undefined,
-	TileProps: string | undefined,
-	MetatileText: string | undefined,
-	AssociatedMetatiles : string | undefined
-}
-
-export interface NSSFile {
-	
-}
-
-export class NSS {
-	filename: NSSFilenameMetadata
-
-	constructor(fd: string) {
-		let rawData = NSS.readNSSFileSync(fd);
-		
+namespace NSS {
+	export interface NSSCHRData {
+		tileData: Array<string>
+		paletteData: Array<string>
 	}
 	
-	private static parseNSSData(data: Array<string>) {
-		
-	}
+	export class NSS {
+		chrData: NSSCHRData;
 
-	private static readNSSFileSync(fd: string): Array<string> {
-		try {
-			const dataRaw: string = fs.readFileSync(fd, 'utf8');
-			const dataUnfiltered: Array<string> = dataRaw.split(dataRaw.includes("\r\n") ? "\r\n" : "\n");
-			const data: Array<string> = []
+		constructor(fd: string) {
+			let rawData = NSS.readNSSFileSync(fd);
+			let chrLine = NSS.parseNSSData(rawData);
+			this.chrData = NSS.parseCHRMain(chrLine);
+		}
 
-			for (let i = 0; i < dataUnfiltered.length; i++) {
-				if (dataUnfiltered[i]!.includes('=') && !(dataUnfiltered[i]!.includes(';'))) {
-					data.push(dataUnfiltered[i]!);
+		private static parseNSSData(data: Array<string>) {
+			let CHRMainLine: string;
+
+			for (let i: number = 0; i < data.length; i++) {
+				let keyValuePair: Array<string> = data[i]!.split('=');
+				if (keyValuePair[0] != 'CHRMain') {
+					continue;
+				} else {
+					if (keyValuePair[1]) {
+						CHRMainLine = keyValuePair[1];
+					} else {
+						throw new ReferenceError();
+					};
 				}
 			}
 
-			return data;
+			return CHRMainLine;
+		}
+	
+		private static parseCHRMain(data: string) {
+			let tiledata = "";
+			let palettedata = "";
+			let varToConcat = 0;
 
-		} catch (err){
-			console.log(err);
-			return [];
+			for (let i = 0; i < data.length; i++) {
+				if (data[i] == '[') {
+					tiledata = tiledata.concat('\n');
+					varToConcat = 1;
+					continue;
+				}
+
+
+				if (data[i] == ']') {
+					palettedata = palettedata.concat('\n');
+					varToConcat = 0;
+					continue;
+				}
+
+				switch (varToConcat) {
+					case 0: {
+						tiledata = tiledata.concat(data[i]!);
+						break;
+					}
+					case 1: {
+						palettedata = palettedata.concat(data[i]!);
+						break;
+					}
+					default: {
+						break;
+					}
+				};
+
+			}
+
+			return {
+				tileData: tiledata.split('\n').slice(0, -1),
+				paletteData: palettedata.split('\n').slice(0, -1)
+			} as NSS.NSSCHRData;
+		}
+
+		private static readNSSFileSync(fd: string): Array<string> {
+			try {
+				const dataRaw: string = fs.readFileSync(fd, 'utf8');
+				const dataUnfiltered: Array<string> = dataRaw.split(dataRaw.includes("\r\n") ? "\r\n" : "\n");
+				const data: Array<string> = []
+
+				for (let i = 0; i < dataUnfiltered.length; i++) {
+					if (dataUnfiltered[i]!.includes('=') && !(dataUnfiltered[i]!.includes(';'))) {
+						data.push(dataUnfiltered[i]!);
+					}
+				}
+
+				return data;
+
+			} catch (err){
+				console.log(err);
+				return [];
+			}
 		}
 	}
+
 }
+
+export default NSS;

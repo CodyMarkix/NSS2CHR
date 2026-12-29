@@ -16,7 +16,7 @@ namespace NSS {
 		}
 
 		private static parseNSSData(data: Array<string>) {
-			let CHRMainLine: string;
+			let CHRMainLine = "";
 
 			for (let i: number = 0; i < data.length; i++) {
 				let keyValuePair: Array<string> = data[i]!.split('=');

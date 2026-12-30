@@ -1,7 +1,8 @@
 import { exec, spawn } from 'child_process';
+import path from 'path';
 
 const bundle_application = exec(
-	'./node_modules/.bin/webpack --config webpack.config.js',
+	`${path.resolve(".", "node_modules", ".bin", "webpack")} --config webpack.config.js`,
 	(error, stdout, stderr) => {
 		if (error) {
 			console.log(error);

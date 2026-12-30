@@ -1,7 +1,7 @@
 import args from './args.js';
 import arg from 'arg';
-import path from 'path';
 import NSS from './nss/NSS.js';
+import version from './version.js';
 
 function main() {
 	if (args['--help']) {
@@ -14,7 +14,11 @@ function main() {
 					'--output -o: set the output file');
 		process.exit();
 	}
-
+	
+	if (args['--version']) {
+		console.log(version);
+		process.exit();
+	}
 
 	try {
 		if (args['_'][0]) {

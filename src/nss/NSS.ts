@@ -77,23 +77,17 @@ namespace NSS {
 		}
 
 		private static readNSSFileSync(fd: string): Array<string> {
-			try {
-				const dataRaw: string = fs.readFileSync(fd, 'utf8');
-				const dataUnfiltered: Array<string> = dataRaw.split(dataRaw.includes("\r\n") ? "\r\n" : "\n");
-				const data: Array<string> = []
+			const dataRaw: string = fs.readFileSync(fd, 'utf8');
+			const dataUnfiltered: Array<string> = dataRaw.split(dataRaw.includes("\r\n") ? "\r\n" : "\n");
+			const data: Array<string> = []
 
-				for (let i = 0; i < dataUnfiltered.length; i++) {
-					if (dataUnfiltered[i]!.includes('=') && !(dataUnfiltered[i]!.includes(';'))) {
-						data.push(dataUnfiltered[i]!);
-					}
+			for (let i = 0; i < dataUnfiltered.length; i++) {
+				if (dataUnfiltered[i]!.includes('=') && !(dataUnfiltered[i]!.includes(';'))) {
+					data.push(dataUnfiltered[i]!);
 				}
-
-				return data;
-
-			} catch (err){
-				console.log(err);
-				return [];
 			}
+
+			return data;
 		}
 
 		private static createCHRBuffer(path: string, data: Uint8Array, alignment: number): Buffer {

@@ -6,7 +6,8 @@
   "license": "MIT",
   "author": "CodyMarkix",
   "type": "module",
-  "main": "dist/index.js",
+  "main": "build/index.js",
+  "bin": "dist/nss2chr",
   "repository": {
     "type": "git",
     "url": "https://github.com/CodyMarkix/NSS2CHR"
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
+    "pkg": "^5.8.1",
     "typescript": "^6.0.3"
   }
 }

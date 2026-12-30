@@ -12,7 +12,7 @@
     "url": "https://github.com/CodyMarkix/NSS2CHR"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node scripts/testCHR.js",
     "build": "tsc -p .",
     "clear": "rm -r build/**/* dist/**/*",
     "start": "node dist/index.js"

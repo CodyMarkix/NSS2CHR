@@ -12,4 +12,4 @@ npm run package
 
 ---
 
-![xkcd 3233](https://imgs.xkcd.com/comics/make_it_myself_2x.png)
+![xkcd 3233](https://imgs.xkcd.com/comics/make_it_myself.png)

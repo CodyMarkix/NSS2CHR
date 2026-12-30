@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import args from '../args.js';
 
 namespace NSS {
 	export interface NSSCHRData {
@@ -31,6 +32,9 @@ namespace NSS {
 				}
 			}
 
+			if (args['--verbose']) {
+				console.log(`INFO: Read CHR data ${CHRMainLine}`);
+			}
 			return CHRMainLine;
 		}
 	
@@ -68,15 +72,23 @@ namespace NSS {
 
 			}
 
-			console.log(tiledata);
-
-			return {
+			let returnedData: NSS.NSSCHRData = {	
 				tileData: Uint8Array.fromHex(tiledata),
 				paletteData: palettedata.split('\n').slice(0, -1)
-			} as NSS.NSSCHRData;
+			}
+
+			if (args['--verbose']) {
+				console.log(`INFO: Parsed CHR data as ${returnedData.tileData}; ${returnedData.paletteData}`);
+			}
+
+			return returnedData;
 		}
 
 		private static readNSSFileSync(fd: string): Array<string> {
+			if (args['--verbose']) {
+				console.log(`INFO: Reading NSS file ${fd}`);
+			}
+
 			const dataRaw: string = fs.readFileSync(fd, 'utf8');
 			const dataUnfiltered: Array<string> = dataRaw.split(dataRaw.includes("\r\n") ? "\r\n" : "\n");
 			const data: Array<string> = []
@@ -102,6 +114,10 @@ namespace NSS {
 		}
 
 		public static writeCHRToFile(path: string, data: Uint8Array, alignment: number) {
+			if (args['--verbose']) {
+				console.log(`INFO: Writing CHR data aligned at ${alignment}K to ${path}`);
+			}
+
 			let dataBuf = NSS.createCHRBuffer(path, data, alignment);
 			fs.writeFileSync(path, dataBuf);
 		}

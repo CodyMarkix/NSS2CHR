@@ -1,0 +1,5 @@
+{
+  "main": "build\\nss2chr.min.js",
+  "output": "dist\\nss2chr.exe",
+  "useVfs": true 
+}

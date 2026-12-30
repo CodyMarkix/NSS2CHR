@@ -25,5 +25,8 @@
     "typescript": "^6.0.3",
     "webpack": "^5.114.5",
     "webpack-cli": "^8.0.0"
+  },
+  "dependencies": {
+    "arg": "^5.0.2"
   }
 }

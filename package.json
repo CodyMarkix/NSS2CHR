@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
-    "pkg": "^5.8.1",
-    "typescript": "^6.0.3"
+    "typescript": "^6.0.3",
+    "webpack": "^5.114.5"
   }
 }

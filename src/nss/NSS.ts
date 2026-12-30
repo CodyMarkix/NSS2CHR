@@ -96,9 +96,20 @@ namespace NSS {
 			}
 		}
 
-		public static writeCHRToFile(path: string, data: Uint8Array) {
+		private static createCHRBuffer(path: string, data: Uint8Array, alignment: number): Buffer {
+			let paddingLength = (alignment * 1000) - data.length;
+			let padding: Uint8Array = new Uint8Array(paddingLength);
+
 			let fileBuf = Buffer.from(data);
-			fs.writeFileSync(path, fileBuf);
+			let paddingBuf = Buffer.from(padding);
+			let fullBuf = Buffer.concat([fileBuf, paddingBuf]);
+
+			return fullBuf;
+		}
+
+		public static writeCHRToFile(path: string, data: Uint8Array, alignment: number) {
+			let dataBuf = NSS.createCHRBuffer(path, data, alignment);
+			fs.writeFileSync(path, dataBuf);
 		}
 	}
 
